@@ -9,7 +9,7 @@ class PostController extends Controller
 {
     public function index(): JsonResponse
     {
-        $posts = Post::with('user')->latest()->get();
+        $posts = Post::latest()->get();
 
         return response()->json($posts->map(fn (Post $post) => [
             'title' => $post->title,
